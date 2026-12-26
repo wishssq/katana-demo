@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Клинок і тісто: приклад сайту доставки</title>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#170d10;--plum:#28181d;--red:#d2271b;--deep:#8c1710;--paper:#f5e8d0;--gold:#ecb84f;--soft:#c9b3a4;--line:#dcc7a6;--pale:#ead9b8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.55 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+body.has-cart{padding-bottom:76px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.logo,.price,dd{font-family:"Dela Gothic One",Rubik,"Arial Black",sans-serif;font-weight:400}
+h1,h2{line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(28px,4.2vw,44px)}
+a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;min-height:44px}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.band{padding:clamp(44px,6vw,84px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:6px;background:var(--gold);color:var(--ink);font-weight:700;text-decoration:none}
+.btn:hover{background:#ffd37a}
+.sketch{background:var(--gold);color:var(--ink);text-align:center;font-size:14px;font-weight:500;padding:7px 16px}
+header{position:sticky;top:0;z-index:5;background:var(--ink);padding:8px max(5vw,16px)}
+header .in{display:flex;align-items:center;gap:26px}
+.logo{font-size:20px;text-decoration:none;margin-right:auto;white-space:nowrap}
+nav{display:flex;gap:24px}nav a{text-decoration:none;padding:10px 0}nav a:hover{color:var(--gold)}
+.cartbtn{background:var(--red);color:#fff;border-radius:6px;padding:0 18px;font-weight:700;white-space:nowrap}
+
+.hero{position:relative;overflow:hidden;background:linear-gradient(#170d10,#4a1218 62%,#8c1f17);padding:0 max(5vw,16px)}
+.hero .land{position:absolute;inset:auto 0 0;width:100%;height:46%}
+.hero .in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:20px;min-height:min(680px,86vh)}
+.hero h1{font-size:clamp(34px,4.6vw,60px)}
+.hero p{font-size:18px;margin:18px 0 28px;max-width:36ch}
+.sam{display:block;width:100%;max-height:min(720px,90vh);align-self:end;margin-bottom:-6px}
+.kanji{position:absolute;right:-6px;top:26px;writing-mode:vertical-rl;font:30px/1 "Dela Gothic One",sans-serif;color:var(--gold)}
+.petal{animation:fall 13s linear infinite}
+@keyframes fall{from{transform:translate(0,-60px) rotate(0)}to{transform:translate(-160px,720px) rotate(400deg)}}
+.facts{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:26px;font-weight:500}
+.waves{display:block;width:100%;height:44px}
+
+.top{margin-bottom:34px}
+.tabs{display:flex;gap:4px;border-top:9px solid #6b3f22;margin-top:26px;padding:0 10px;max-width:720px}
+.tabs button{flex:1;background:var(--red);color:#fff;font-weight:700;padding:14px 4px 18px;height:64px;clip-path:polygon(0 0,100% 0,100% 100%,53% 100%,50% 72%,47% 100%,0 100%)}
+.tabs button:hover{background:#e8402f}
+.tabs [aria-pressed=true]{background:var(--paper);color:var(--ink);height:78px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:58px 24px;padding-top:50px}
+.item{display:flex;flex-direction:column;background:var(--plum);border-radius:10px;padding:0 20px 20px}
+.pic{margin-top:-50px;display:grid;place-items:center}
+.pic svg{width:min(100%,220px);aspect-ratio:1;display:block;transition:transform .4s;filter:drop-shadow(0 14px 12px #0008)}
+.item:hover .pic svg{transform:rotate(9deg) scale(1.03)}
+.item h3{font-size:20px;line-height:1.25;margin:14px 0 6px}
+.tag{display:inline-block;font:500 13px/1.6 Rubik,sans-serif;background:var(--red);color:#fff;border-radius:4px;padding:0 8px;margin-left:8px;vertical-align:3px}
+.item p{color:var(--soft);font-size:15px;margin-bottom:16px}
+.sizes{display:grid;grid-template-columns:1fr 1fr;background:var(--ink);border-radius:6px;padding:4px;margin:auto 0 14px}
+.sizes button{background:none;border-radius:4px;font-size:15px}
+.sizes [aria-pressed=true]{background:var(--paper);color:var(--ink);font-weight:700}
+.buy{display:flex;align-items:center;justify-content:space-between;gap:12px}.buy.solo{margin-top:auto}
+.price{font-size:21px;white-space:nowrap;color:var(--gold)}
+.add{background:var(--red);color:#fff;font-weight:700;border-radius:6px;padding:0 20px}.add:hover{background:#e8402f}
+.qty{display:flex;align-items:center;background:var(--paper);color:var(--ink);border-radius:6px}
+.qty button{width:44px;background:none;font-size:22px;font-weight:700}.qty b{min-width:24px;text-align:center}
+.src{color:var(--soft);font-size:14px;margin-top:34px;max-width:75ch}
+
+.deliv{background:var(--paper);color:var(--ink)}
+.deliv .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:36px 60px;align-items:start}
+.deliv p{margin-top:16px;max-width:42ch}
+dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:28px 32px}
+dt{font-weight:500}dd{margin:0;font-size:clamp(25px,3.6vw,42px);line-height:1.2;color:var(--red)}
+.feast{background:var(--red);color:#fff;position:relative;overflow:hidden}
+.feast .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:30px;align-items:center}
+.feast p{font-size:18px;margin:14px 0 24px;max-width:46ch}
+.feast svg{width:100%;max-height:280px;display:block}
+footer .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+footer b{display:block;font-size:18px;margin-bottom:6px;color:var(--gold)}
+
+.bar{position:fixed;inset:auto 0 0;z-index:6;padding:10px 16px;background:var(--ink);display:none}
+.bar button{width:100%;display:flex;justify-content:space-between;align-items:center;min-height:54px;background:var(--gold);color:var(--ink);border-radius:6px;padding:0 20px;font-weight:700}
+dialog{border:0;padding:0;margin:0 0 0 auto;width:min(480px,100%);max-width:none;height:100dvh;max-height:none;background:var(--paper);color:var(--ink);--soft:#6f5442}
+dialog :focus-visible{outline-color:#1c5fd6}
+dialog::backdrop{background:#0b0507c9}
+.dh{position:sticky;top:0;z-index:1;background:var(--ink);color:var(--paper);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px}
+.dh h2{font-size:22px}.x{width:44px;flex:none;background:var(--red);color:#fff;border-radius:6px;font-size:22px}
+.db{padding:20px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.row small{display:block;color:var(--soft);font-size:14px}.row .qty{background:var(--pale)}
+.sum{display:flex;justify-content:space-between;padding-top:10px}.sum.t{font-size:22px;font-weight:700}
+.note{background:var(--pale);color:var(--ink);border-radius:6px;padding:12px 14px;margin-top:14px;font-size:15px}
+form{display:grid;gap:14px;margin-top:26px}
+fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}legend{font-weight:500;margin-bottom:6px;padding:0}
+.ch{position:relative}.ch input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.ch span{display:grid;place-items:center;min-height:48px;border:2px solid var(--line);border-radius:6px}
+.ch input:checked+span{border-color:var(--red);background:#fff8ea;font-weight:700}
+.ch input:focus-visible+span{outline:3px solid #1c5fd6;outline-offset:2px}
+.f{display:grid;gap:5px;font-weight:500}
+.f input,.f textarea{width:100%;min-height:48px;border:2px solid var(--line);border-radius:6px;padding:10px 14px;background:#fffaf0;font-weight:400}
+.f [aria-invalid=true]{border-color:var(--red)}.err{color:#b01d13;font-size:14px;font-weight:500}
+form .btn{width:100%;background:var(--red);color:#fff}form .btn:hover{background:var(--deep)}
+form .btn:disabled{background:var(--line);color:var(--soft);cursor:default}
+.msg{background:#cfdde6;border-radius:8px;padding:16px;margin:18px 0}
+.msg pre{margin:0;background:#fff;border-radius:4px 14px 14px;padding:14px;font:15px/1.5 Rubik,Arial,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:760px){
+ nav,.cartbtn{display:none}.bar.on{display:block}
+ .hero .in{grid-template-columns:minmax(0,1fr);padding-top:30px;gap:10px;min-height:0}
+ .sam{width:112%;margin:0 -6% -6px}
+ .hero .land{height:150px}
+ .kanji{top:auto;bottom:46%;right:0;font-size:24px}
+ .tabs{padding:0 4px;gap:3px}.tabs button{font-size:14px}
+ .deliv .in,.feast .in,footer .in{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:620px){
+ #grid{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:0}
+ .item{display:grid;grid-template-columns:116px minmax(0,1fr);column-gap:16px;align-items:start;padding:16px}
+ .item .pic{margin:0;grid-row:1/3}.item h3{margin-top:2px;font-size:18px}
+ .item .sizes,.item .buy{grid-column:1/-1}.item .sizes{margin-top:12px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<p class="sketch">Приклад сайту для доставки їжі. Заклад, меню й ціни вигадані.</p>
+<header><div class="in">
+ <a class="logo" href="#home">Клинок і тісто</a>
+ <nav aria-label="Розділи"><a href="#menu">Меню</a><a href="#delivery">Доставка</a><a href="#feast">Банкети</a><a href="#contacts">Контакти</a></nav>
+ <button class="cartbtn" data-open>Кошик<span id="cartsum"></span></button>
+</div></header>
+<main>
+<section class="hero" id="home">
+ <svg class="land" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <path d="M0 250 170 120 270 190 430 30Q450 14 470 30L640 200 760 130 900 220 1010 150 1200 260V320H0Z" fill="#6f1a1a"/>
+  <path d="M430 30Q450 14 470 30L517 77 488 70 470 96 448 68 424 92 404 74 383 77Z" fill="#f5e8d0"/>
+  <path d="M0 290Q160 210 340 262T700 250T1200 272V320H0Z" fill="#3a1016"/>
+ </svg>
+ <div class="in">
+  <div>
+   <h1>Піца, гостра як катана</h1>
+   <p>Піца, суші та бургери з доставкою додому. Зберіть замовлення просто на сайті, без листування й дзвінків.</p>
+   <a class="btn" href="#menu">Обрати страви</a>
+   <div class="facts"><span>Щодня з 10:00 до 22:00</span></div>
+  </div>
+  <div id="heroPic"></div>
+  <span class="kanji" lang="ja" aria-hidden="true">刀ピザ</span>
+ </div>
+</section>
+<svg class="waves" aria-hidden="true"><defs><pattern id="sg" width="44" height="22" patternUnits="userSpaceOnUse"><rect width="44" height="22" fill="#8c1710"/><g fill="none" stroke="#ecb84f" stroke-width="1.6"><g id="w"><circle cx="22" cy="22" r="20" fill="#8c1710"/><circle cx="22" cy="22" r="13"/><circle cx="22" cy="22" r="6"/></g><g fill="#8c1710"><circle cx="0" cy="33" r="20"/><circle cx="0" cy="33" r="13"/><circle cx="44" cy="33" r="20"/><circle cx="44" cy="33" r="13"/></g></g></pattern></defs><rect width="100%" height="44" fill="url(#sg)"/></svg>
+
+<section class="band" id="menu"><div class="in">
+ <div class="top"><h2>Меню</h2><div class="tabs" id="tabs" role="group" aria-label="Категорії"></div></div>
+ <div id="grid"></div>
+ <p class="src">Страви й ціни вигадані. На вашому сайті будуть ваше меню, фото й ціни.</p>
+</div></section>
+
+<section class="band deliv" id="delivery"><div class="in">
+ <div><h2>Доставка й оплата</h2><p>Доставляємо або готуємо на самовивіз. Умови на цій сторінці наведені для прикладу.</p></div>
+ <dl id="terms"></dl>
+</div></section>
+
+<section class="band feast" id="feast"><div class="in">
+ <div><h2>Банкети й корпоративи</h2><p>Зберіть своїх за одним столом: піца, суші, салати й гаряче. Тут буде ваш номер, щоб гості могли обговорити дату й меню.</p><a class="btn" href="#menu">Переглянути меню</a></div>
+ <div id="feastPic"></div>
+</div></section>
+</main>
+<footer class="band" id="contacts"><div class="in">
+ <div><b>Адреса</b>Тут буде адреса вашого закладу</div>
+ <div><b>Телефон</b>Тут буде ваш номер</div>
+ <div><b>Соцмережі</b>Тут буде посилання на ваш Instagram</div>
+</div></footer>
+<div class="bar" id="bar"><button data-open><span id="barn"></span><span id="bars"></span></button></div>
+
+<dialog id="dlg" aria-labelledby="dt">
+ <div class="dh"><h2 id="dt">Кошик</h2><button class="x" id="close" aria-label="Закрити">×</button></div>
+ <div class="db">
+  <div id="cartView">
+   <div id="lines"></div>
+   <form id="form" novalidate>
+    <fieldset><legend>Як отримати</legend>
+     <label class="ch"><input type="radio" name="way" id="way-d" value="d" checked><span>Доставка</span></label>
+     <label class="ch"><input type="radio" name="way" id="way-p" value="p"><span>Самовивіз</span></label>
+    </fieldset>
+    <label class="f">Ім’я<input id="name" autocomplete="name"></label>
+    <label class="f">Телефон<input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0XX XXX XX XX"></label>
+    <label class="f" id="addrBox">Адреса<input id="addr" autocomplete="street-address" placeholder="Вулиця, будинок, квартира"></label>
+    <fieldset><legend>Оплата при отриманні</legend>
+     <label class="ch"><input type="radio" name="pay" id="pay-c" value="Готівка" checked><span>Готівка</span></label>
+     <label class="ch"><input type="radio" name="pay" id="pay-k" value="Картка"><span>Картка</span></label>
+    </fieldset>
+    <label class="f">Коментар<textarea id="note" rows="2" placeholder="Під’їзд, алергія, решта з 1000 грн"></textarea></label>
+    <div id="totals" aria-live="polite"></div>
+    <button class="btn" id="send">Замовити</button>
+   </form>
+  </div>
+  <div id="doneView" hidden>
+   <p>Так на справжньому сайті виглядатиме замовлення, яке одразу приходитиме вам в Telegram:</p>
+   <div class="msg"><pre id="msg"></pre></div>
+   <p class="note">Це приклад, тому замовлення нікуди не надіслано.</p>
+   <p style="margin-top:18px"><button class="btn" id="again">Повернутися до меню</button></p>
+  </div>
+ </div>
+</dialog>
+
+<script>
+{
+/* ===== Умови та меню ===== */
+const CFG={min:250,fee:50,free:600,key:'klynok-demo-cart'};
+const MENU=[
+ {id:'sho',cat:'pizza',n:'Сьогун',d:'Пепероні, шинка, курка, червона цибуля, моцарела',p:[259,379],t:['pep','ham','chi','oni']},
+ {id:'kat',cat:'pizza',n:'Катана',d:'Томатний соус, моцарела, багато пепероні',p:[229,339],t:['pep','pep','pep']},
+ {id:'ron',cat:'pizza',n:'Ронін',d:'Пепероні, халапеньйо, маслини, гострий соус',p:[239,349],t:['pep','jal','oli'],tag:'Гостра'},
+ {id:'sak',cat:'pizza',n:'Сакура',d:'Шинка, томати, моцарела, базилік',p:[225,329],t:['ham','tom','moz','bas']},
+ {id:'dra',cat:'pizza',n:'Дракон',d:'Курка, ананас, халапеньйо, моцарела',p:[235,345],t:['chi','pin','jal'],tag:'Гостра'},
+ {id:'fud',cat:'pizza',n:'Фудзі',d:'Моцарела, пармезан, чедер, сир із пліснявою',p:[245,359],t:['moz','blu','moz','che'],veg:1},
+ {id:'zen',cat:'pizza',n:'Дзен',d:'Томати, печериці, маслини, цибуля, базилік',p:[209,305],t:['tom','oli','mus','oni','bas'],veg:1},
+ {id:'phi',cat:'sushi',n:'Філадельфія',d:'Лосось, крем-сир, огірок, 8 шт',p:[245],a:'phila'},
+ {id:'cal',cat:'sushi',n:'Каліфорнія',d:'Краб, авокадо, огірок, ікра, 8 шт',p:[215],a:'calif'},
+ {id:'mak',cat:'sushi',n:'Макі з огірком',d:'Рис, норі, огірок, 6 шт',p:[95],a:'maki',veg:1},
+ {id:'bur',cat:'burger',n:'Бургер «Клинок»',d:'Яловича котлета, чедер, томат, салат, фірмовий соус',p:[185],a:'burger'},
+ {id:'fri',cat:'burger',n:'Картопля фрі',d:'Порція 150 г, соус на вибір',p:[79],a:'fries'},
+ {id:'nug',cat:'burger',n:'Курячі нагетси',d:'8 шт, соус барбекю',p:[119],a:'nuggets'},
+ {id:'pas',cat:'hot',n:'Паста з грибами та куркою',d:'Вершковий соус, печериці, курка, пармезан',p:[195],a:'pasta'},
+ {id:'ste',cat:'hot',n:'Стейк на грилі',d:'Свинина, овочі гриль, соус барбекю',p:[289],a:'steak'},
+ {id:'sea',cat:'hot',n:'Морський салат',d:'Креветки, кальмар, томати, салат, пармезан',p:[265],a:'sea'},
+ {id:'cez',cat:'hot',n:'Цезар із креветками',d:'Креветки, томати, яйце, пармезан, соус',p:[239],a:'caesar'},
+ {id:'lem',cat:'drink',n:'Лимонад',d:'Лимон і м’ята, 0,5 л',p:[65],a:'#f3d64e'},
+ {id:'uzv',cat:'drink',n:'Узвар',d:'Із сухофруктів, 0,5 л',p:[55],a:'#8a3d1c'}];
+const CATS=[['pizza','Піца'],['sushi','Суші'],['burger','Бургери'],['hot','Кухня'],['drink','Напої']];
+const SIZE=['30 см','40 см'];
+
+/* ===== Малюнки ===== */
+const TOP={
+ pep:'<circle r="11" fill="#8d1a12" cy="1.5"/><circle r="10.5" fill="#c8372a"/><circle r="8" fill="#d84c39"/><path d="M-4-3h2M3 2h2M-2 4h2M3-4h1" stroke="#f3a08c" stroke-width="2" stroke-linecap="round"/>',
+ tom:'<circle r="11" fill="#b32015" cy="1.5"/><circle r="10.5" fill="#e2412e"/><circle r="7.5" fill="#f27a5c"/><path d="M0-7V7M-6-3.5 6 3.5M-6 3.5 6-3.5" stroke="#e2412e" stroke-width="2.4"/>',
+ bas:'<path d="M-13 0C-6-10 6-10 13 0 6 10-6 10-13 0" fill="#2f7a35"/><path d="M-13 0C-6-10 6-10 13 0Z" fill="#46994a"/><path d="M-12 0H11" stroke="#1f5a27" stroke-width="1.2"/>',
+ moz:'<path d="M-11 1C-12-9-1-11 5-9 14-7 13 5 7 9-1 13-10 10-11 1" fill="#fff6dc"/><path d="M-6-3C-3-7 3-7 6-4" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>',
+ mus:'<path d="M-11 0C-11-13 11-13 11 0 8 3 5 1 4 1L5 9H-5L-4 1C-6 1-9 3-11 0" fill="#a98362"/><path d="M-9-1C-8-10 8-10 9-1 6 0 4-1 3-1L3 7H-3L-3-1C-5-1-7 0-9-1" fill="#f1dfc6"/>',
+ ham:'<rect x="-9" y="-7" width="18" height="15" rx="3" fill="#cf6b6b"/><rect x="-9" y="-8" width="18" height="14" rx="3" fill="#f2a19c"/><path d="M-5-4 4 2" stroke="#fbd0cb" stroke-width="2.5" stroke-linecap="round"/>',
+ chi:'<path d="M-10 2C-9-8 0-10 7-7 13-3 9 7 2 8-5 10-10 8-10 2" fill="#c98b45"/><path d="M-8 0C-7-7 0-8 6-5 10-2 7 4 1 5-4 7-8 5-8 0" fill="#f0c98a"/>',
+ pin:'<path d="M-10 6 0-10 10 6C4 10-4 10-10 6" fill="#d99a14"/><path d="M-8 4 0-9 8 4C3 7-3 7-8 4" fill="#ffd84a"/><path d="M0-6V5M-4 0-5 4M4 0 5 4" stroke="#e8ae25" stroke-width="1.4"/>',
+ oli:'<circle r="6" fill="none" stroke="#2c2630" stroke-width="5"/><path d="M-5-4A6 6 0 0 1 2-7" stroke="#79708a" stroke-width="1.6" fill="none"/>',
+ jal:'<circle r="7.5" fill="#c9e08a" stroke="#4b8a2c" stroke-width="3.5"/><circle cx="-2" cy="-1" r="1.4" fill="#fffbe0"/><circle cx="3" cy="1" r="1.4" fill="#fffbe0"/>',
+ oni:'<path d="M-11 4C-8-9 8-9 11 4" fill="none" stroke="#a23a73" stroke-width="4" stroke-linecap="round"/><path d="M-11 4C-8-9 8-9 11 4" fill="none" stroke="#f0c6dd" stroke-width="1.6" stroke-linecap="round"/>',
+ blu:'<path d="M-9 0C-9-8 5-9 8-3 11 5 0 9-5 7-8 6-9 4-9 0" fill="#fff2cf"/><circle cx="-2" cy="-2" r="2.4" fill="#6f93a8"/><circle cx="3" cy="2" r="1.8" fill="#6f93a8"/>',
+ che:'<path d="M-9 5C-10-6 2-10 9-4 11 5 2 9-9 5" fill="#ee9a26"/>'};
+const rnd=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+const pizza=(tops,seed)=>{
+ const r=rnd(seed*7919+11),n=22;let s='<circle r="97" fill="#a85a1c"/><circle r="95" fill="#dd9a4a"/><circle r="90" fill="#ecb566"/>';
+ for(let i=0;i<20;i++){const a=r()*6.283,q=88+r()*4;s+=`<circle cx="${(Math.cos(a)*q).toFixed(1)}" cy="${(Math.sin(a)*q).toFixed(1)}" r="${(2+r()*4).toFixed(1)}" fill="#8f4a17" opacity=".4"/>`}
+ s+='<circle r="82" fill="#bf2f1c"/><circle r="77" fill="#f7cb62"/>';
+ for(let i=0;i<16;i++){const a=r()*6.283,q=r()*66;s+=`<circle cx="${(Math.cos(a)*q).toFixed(1)}" cy="${(Math.sin(a)*q).toFixed(1)}" r="${(5+r()*9).toFixed(1)}" fill="${i%3?'#ffe08c':'#e9a63c'}" opacity=".65"/>`}
+ for(let i=0;i<n;i++){const a=i*2.39996+seed,q=66*Math.sqrt((i+.4)/n);
+  s+=`<g transform="translate(${(Math.cos(a)*q).toFixed(1)} ${(Math.sin(a)*q).toFixed(1)}) rotate(${(r()*360)|0})">${TOP[tops[i%tops.length]]}</g>`}
+ return s};
+const cuts='<path d="M0-92V92M-92 0H92M-65-65 65 65M-65 65 65-65" stroke="#8f4a17" stroke-width="1.3" opacity=".45"/>';
+const plate='';
+const side={
+ fries:()=>{let s='';for(let i=0;i<11;i++)s+=`<rect x="${-42+i*7.6}" y="${-62+((i*37)%23)}" width="9" height="70" rx="2" fill="${i%2?'#ffd25e':'#f3b53a'}" transform="rotate(${(i-5)*2.4})"/>`;
+  return s+'<path d="M-46-8Q0 14 46-8L36 62H-36Z" fill="#c9241a"/><path d="M14 4Q32 0 46-8L36 62H18Z" fill="#8f140e" opacity=".5"/>'},
+ sticks:()=>{let s='';for(let i=0;i<6;i++)s+=`<g transform="translate(${-35+i*14} ${i%2?4:-4}) rotate(12)"><rect x="-6" y="-40" width="13" height="80" rx="6" fill="#a9641c"/><rect x="-6" y="-40" width="10" height="78" rx="5" fill="#e6a344"/><path d="M-2-28v6M1-8v6M-2 12v6" stroke="#f8cf86" stroke-width="2.5" stroke-linecap="round"/></g>`;return s},
+ nuggets:()=>[[-30,-26],[4,-36],[34,-16],[-40,8],[-6,0],[28,18],[-20,34],[10,40]].map(([x,y],i)=>`<g transform="translate(${x} ${y}) rotate(${i*47}) scale(1.75)">${TOP.chi}</g>`).join('')};
+const bottle=c=>`<ellipse cy="84" rx="38" ry="7" fill="#e6c9c1"/><path d="M-13-82H13V-58C13-44 31-40 31-18V72Q31 84 19 84H-19Q-31 84-31 72V-18C-31-40-13-44-13-58Z" fill="#fff"/><path d="M-27-14C-27-28-14-36-11-46H11C14-36 27-28 27-14V71Q27 80 18 80H-18Q-27 80-27 71Z" fill="${c}"/><path d="M12-46C15-36 27-28 27-14V71Q27 80 18 80H12Z" fill="#2a0f0b" opacity=".13"/><rect x="-31" y="6" width="62" height="40" fill="#fff"/><path d="M-20 20H20M-20 31H8" stroke="${c}" stroke-width="5" stroke-linecap="round"/><rect x="-15" y="-94" width="30" height="15" rx="4" fill="#c9241a"/><path d="M-21-10V0" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/>`;
+const many=(n,seed,R,f)=>{const r=rnd(seed*991+7);let s='';for(let i=0;i<n;i++){const a=i*2.39996,q=R*Math.sqrt((i+.4)/n);s+=`<g transform="translate(${(Math.cos(a)*q).toFixed(1)} ${(Math.sin(a)*q).toFixed(1)}) rotate(${(r()*360)|0})">${f(i)}</g>`}return s};
+const dish='<circle r="96" fill="#0d0809"/><circle r="93" fill="#46343a"/><circle r="74" fill="#38282e"/><path d="M-80-38A89 89 0 0 1 20-87" stroke="#7d656c" stroke-width="3" fill="none" stroke-linecap="round"/>';
+const board='<rect x="-92" y="-58" width="184" height="122" rx="10" fill="#5b3218"/><rect x="-92" y="-64" width="184" height="120" rx="10" fill="#a9683a"/><path d="M-80-44H78M-84-14H84M-80 16H60M-70 42H82" stroke="#8d5229" stroke-width="2"/>';
+const place=(n,cols,f)=>Array.from({length:n},(_,i)=>`<g transform="translate(${((i%cols)-(cols-1)/2)*42} ${i<cols?-31:23})">${f}</g>`).join('');
+const roll=(rim,mid)=>`<circle r="20" cy="4" fill="#0006"/><circle r="20" fill="${rim}"/><circle r="16.5" fill="#fffdf5"/><path d="M-10-8h2M7-10h2M11 3h2M-13 4h2M-3 12h2M6 10h2" stroke="#ddd3c0" stroke-width="2" stroke-linecap="round"/>${mid}`;
+const shrimp='<path d="M-12 6C-16-10 4-18 13-5 16 2 11 8 6 5 8-3-2-5-3 4-4 10-10 12-12 6" fill="#f58a5e"/><path d="M-9-3-4 1M-2-9 0-3M7-8 5-3" stroke="#ffd2b8" stroke-width="2.4" stroke-linecap="round"/>';
+const leaf='<path d="M-20 4C-22-10-8-10-6-14 2-20 8-10 16-10 24-2 14 6 14 12 4 18-4 10-10 14-18 14-20 8-20 4" fill="#5e9e3a"/><path d="M-16 3Q0-2 14 0" stroke="#b4da7c" stroke-width="3" fill="none"/>';
+const egg='<ellipse rx="9" ry="11" fill="#fff"/><circle r="5" fill="#f5b52e"/>';
+Object.assign(side,{
+ phila:()=>board+place(8,4,'<rect x="-18" y="-19" width="36" height="42" rx="8" fill="#0005"/><rect x="-18" y="-22" width="36" height="42" rx="8" fill="#fffdf5"/><path d="M-18-14Q-18-22-10-22H10Q18-22 18-14V6Q0 14-18 6Z" fill="#f47b43"/><path d="M-14-6Q0-14 14-20M-15 4Q2-4 17-10" stroke="#ffc6a0" stroke-width="3" fill="none"/>'),
+ calif:()=>board+place(8,4,roll('#f2762e','<circle cx="-4" r="6" fill="#8fc255"/><circle cx="5" cy="-3" r="5" fill="#ef6a58"/><circle cx="4" cy="6" r="4" fill="#f5e08a"/>')),
+ maki:()=>board+place(6,3,`<g transform="scale(1.15)">${roll('#1c2b23','<circle r="8" fill="#4d9440"/><circle r="5" fill="#a7d77c"/>')}</g>`),
+ burger:()=>'<ellipse cy="78" rx="78" ry="9" fill="#0007"/><path d="M-72 44H72Q74 76 50 76H-50Q-74 76-72 44" fill="#c9772b"/><path d="M-78 30Q-66 52-52 36T-26 38 0 38 26 38 52 36 78 30L72 16H-72Z" fill="#6fae3e"/><rect x="-74" y="4" width="148" height="28" rx="14" fill="#54271a"/><path d="M-72 4H72L50 10 36 26 20 8-40 8-52 20Z" fill="#ffc53d"/><rect x="-68" y="-12" width="136" height="16" rx="8" fill="#dc3a28"/><path d="M-74-10C-74-84 74-84 74-10Z" fill="#e0933c"/><path d="M-62-20C-56-62-14-66 8-64" stroke="#f7c684" stroke-width="8" fill="none" stroke-linecap="round"/><g fill="#fff0cd"><ellipse cx="-22" cy="-44" rx="5" ry="3"/><ellipse cx="6" cy="-50" rx="5" ry="3"/><ellipse cx="32" cy="-40" rx="5" ry="3"/><ellipse cx="16" cy="-30" rx="5" ry="3"/><ellipse cx="-40" cy="-28" rx="5" ry="3"/><ellipse cx="48" cy="-24" rx="5" ry="3"/></g>',
+ pasta:()=>dish+many(26,4,44,i=>`<path d="M-26 0C-20-22 20-22 26 0S-6 20-14 4" fill="none" stroke="${i%3?'#f3d489':'#dcae55'}" stroke-width="5" stroke-linecap="round"/>`)+many(11,9,44,i=>TOP[['chi','mus','oni'][i%3]])+many(16,3,50,()=>'<path d="M-4 0H4" stroke="#fffbe8" stroke-width="2.4"/>'),
+ steak:()=>dish+'<path d="M-62 10C-70-30-30-52 6-44 40-40 44-6 28 14 12 38-10 30-26 40-46 48-60 34-62 10" fill="#4f1d12"/><path d="M-57 6C-62-28-28-46 4-39 34-34 38-6 22 10 8 30-12 24-28 33-44 40-55 26-57 6" fill="#8e3f22"/><path d="M-50-8-14-36M-52 14 14-36M-40 30 30-22M-18 28 32-8" stroke="#3c140c" stroke-width="5" stroke-linecap="round"/><path d="M-50 24Q-60 44-72 46" stroke="#f3e3c6" stroke-width="11" stroke-linecap="round"/><g transform="translate(46 38) scale(1.1)">'+TOP.tom+'</g><g transform="translate(24 54)">'+TOP.tom+'</g><path d="M44-44Q66-34 62-6" stroke="#e23b24" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M-6 58Q-22 66-36 58" stroke="#7fb04a" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="58" cy="10" r="13" fill="#f3e6d0"/><circle cx="58" cy="10" r="10" fill="#4d1a10"/>',
+ sea:()=>dish+many(13,5,50,()=>leaf)+many(13,8,50,i=>i%3===0?TOP.tom:i%3===1?shrimp:'<circle r="9" fill="none" stroke="#f6e4d6" stroke-width="6"/>'),
+ caesar:()=>dish+many(13,6,50,()=>leaf)+many(12,2,48,i=>[shrimp,egg,shrimp,TOP.tom][i%4])+many(14,3,52,()=>'<path d="M-5 0H5" stroke="#fff6d8" stroke-width="3"/>')});
+const art=(m,i)=>`<svg viewBox="-100 -100 200 200" aria-hidden="true">${m.t?pizza(m.t,i+3)+cuts:/^#/.test(m.a)?bottle(m.a):(m.a==='fries'||m.a==='nuggets'?dish:'')+side[m.a]()}</svg>`;
+
+const $=i=>document.getElementById(i);
+/* Самурай із піцою замість щита */
+const row=n=>Array.from({length:n},(_,i)=>i);
+const flip=s=>s+`<g transform="translate(600 0) scale(-1 1)">${s}</g>`;
+const sword=`<g transform="translate(300 330) rotate(-42)"><rect x="-9" y="-190" width="18" height="420" rx="8" fill="#2c1a22"/><ellipse cy="-196" rx="27" ry="8" fill="#ecb84f"/><rect x="-11" y="-326" width="22" height="126" rx="6" fill="#f5e8d0"/><path d="M-11-318 11-296-11-274 11-252-11-230 11-208M11-318-11-296 11-274-11-252 11-230-11-208" stroke="#8c1710" stroke-width="6" fill="none"/><rect x="-13" y="-332" width="26" height="12" rx="4" fill="#ecb84f"/></g>`;
+const neck=row(4).reverse().map(i=>`<path d="M${178-i*14} 238Q300 200 ${422+i*14} 238L${446+i*21} ${302+i*23}Q300 ${344+i*26} ${154-i*21} ${302+i*23}Z" fill="${i%2?'#d2271b':'#43303c'}" stroke="#ecb84f" stroke-width="4"/>`).join('');
+const sode=`<g transform="translate(34 398) rotate(-9)">${row(6).map(i=>`<rect x="${-i*3}" y="${i*29}" width="${140+i*4}" height="33" rx="6" fill="${i%2?'#43303c':'#d2271b'}"/><path d="M${8-i*3} ${i*29+25}H${132+i*2}" stroke="#ecb84f" stroke-width="5" stroke-dasharray="7 7"/>`).join('')}<rect x="-4" y="-10" width="148" height="16" rx="6" fill="#ecb84f"/></g>`;
+const horn='<path d="M284 172C232 150 176 96 190 14 212 78 250 108 300 128Z" fill="#ecb84f"/><path d="M190 14C212 78 250 108 300 128L298 140C244 120 204 84 190 14" fill="#ffe09a"/>';
+const hand=`<g transform="translate(150 548) rotate(-14)"><path d="M-60 34Q-66-22-22-32L8-26 10 44-40 62Z" fill="#43303c" stroke="#ecb84f" stroke-width="4"/>${row(4).map(i=>`<rect x="-12" y="${-32+i*21}" width="${54-Math.abs(i-1)*4}" height="22" rx="11" fill="#2c1a22"/><rect x="-10" y="${-31+i*21}" width="${46-Math.abs(i-1)*4}" height="14" rx="7" fill="#604654"/>`).join('')}</g>`;
+const petals=[[90,0],[210,-4],[330,-8],[470,-2],[560,-6],[400,-11]].map(([x,t],i)=>`<g transform="translate(${x} 0)"><path class="petal" style="animation-delay:${t}s;animation-duration:${11+i}s" d="M0-9C8-7 8 5 0 10-8 5-8-7 0-9" fill="#ffc9c4"/></g>`).join('');
+$('heroPic').innerHTML=`<svg class="sam" viewBox="0 0 600 660" role="img" aria-label="Самурай у шоломі тримає піцу як щит на тлі червоного сонця">
+<defs><linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f4502f"/><stop offset="1" stop-color="#d2271b"/></linearGradient><linearGradient id="hel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#745565"/><stop offset="1" stop-color="#2f1d27"/></linearGradient></defs>
+<circle cx="300" cy="272" r="258" fill="url(#sun)"/>${flip(sword)}
+<path d="M140 400Q300 340 460 400L520 660H80Z" fill="#43303c"/>${flip(sode)}${neck}
+<path d="M200 240H400L386 336Q300 412 214 336Z" fill="#170d10"/>
+<path d="M216 254Q300 276 384 254L380 306Q300 322 220 306Z" fill="#e6b184"/><path d="M216 254Q300 276 384 254L383 268Q300 292 217 268Z" fill="#a8683f"/>
+<path d="M224 268 286 288 284 298Q250 292 226 280ZM376 268 314 288 316 298Q350 292 374 280Z" fill="#21130f"/>
+<path d="M240 293Q258 284 280 299 258 307 240 293ZM360 293Q342 284 320 299 342 307 360 293Z" fill="#fff"/><circle cx="263" cy="297" r="5.5" fill="#21130f"/><circle cx="337" cy="297" r="5.5" fill="#21130f"/>
+<path d="M218 304Q262 306 284 322L300 296 316 322Q338 306 382 304L376 352Q348 404 300 412 252 404 224 352Z" fill="#d2271b"/><path d="M300 296 316 322Q338 306 382 304L376 352Q348 404 300 412Z" fill="#a51c13"/>
+<path d="M284 322 300 296 316 322 310 334H290Z" fill="#ec4a35"/><path d="M252 362Q300 338 348 362 340 390 300 390 260 390 252 362Z" fill="#21130f"/><path d="M262 361Q300 345 338 361L334 370Q300 358 266 370ZM274 383Q300 376 326 383 300 389 274 383Z" fill="#fff6e2"/>
+<path d="M290 340Q250 338 232 366 262 352 292 350ZM310 340Q350 338 368 366 338 352 308 350Z" fill="#fff6e2"/>
+<path d="M182 236C178 92 422 92 418 236Q300 196 182 236Z" fill="url(#hel)"/><path d="M300 126V206M258 134Q240 170 238 212M342 134Q360 170 362 212M222 158Q206 190 206 224M378 158Q394 190 394 224" stroke="#ecb84f" stroke-width="3.5" fill="none"/>
+<path d="M172 234Q300 190 428 234L440 264Q300 218 160 264Z" fill="#ecb84f"/><path d="M168 246Q300 202 432 246L440 264Q300 218 160 264Z" fill="#b87b24"/>
+${flip('<path d="M178 232Q136 222 122 254 132 288 172 284Z" fill="#d2271b" stroke="#ecb84f" stroke-width="5"/>')}${flip(horn)}
+<circle cx="300" cy="160" r="30" fill="#ecb84f"/><circle cx="300" cy="160" r="23" fill="#d2271b"/><path d="M286 152Q300 144 314 152L300 176Z" fill="#ffd35e"/><circle cx="296" cy="156" r="3" fill="#8c1710"/><circle cx="305" cy="158" r="3" fill="#8c1710"/>
+<ellipse cx="300" cy="566" rx="166" ry="164" fill="#0b0507" opacity=".5"/>
+<g transform="translate(300 552) scale(1.66)">${pizza(['pep','moz','pep','bas','pep','oli'],5)}${cuts}</g>${flip(hand)}${petals}</svg>`;
+$('feastPic').innerHTML=`<svg viewBox="0 0 520 260" aria-hidden="true"><ellipse cx="260" cy="238" rx="250" ry="18" fill="#8c1710"/>${[['fud',110,150,.95],['cez',262,120,.98],['kat',412,152,.95]].map(([id,x,y,s])=>{const i=MENU.findIndex(m=>m.id===id),m=MENU[i];return `<g transform="translate(${x} ${y}) scale(${s})">${m.t?pizza(m.t,i+3)+cuts:side[m.a]()}</g>`}).join('')}</svg>`;
+
+/* ===== Стан ===== */
+const uah=n=>n.toLocaleString('uk-UA')+' грн';
+const pl=n=>{const a=n%10,b=n%100;return n+' '+(a===1&&b!==11?'страва':a>1&&a<5&&(b<12||b>14)?'страви':'страв')};
+let cart={},cat='pizza';const size={};
+const find=k=>{const [id,s]=k.split(':'),m=MENU.find(x=>x.id===id);return m&&m.p[s]?{m,s:+s,price:m.p[s]}:null};
+const load=o=>{cart={};for(const k in o||{})if(find(k)&&o[k]>0)cart[k]=Math.min(50,o[k]|0)};
+const save=()=>{try{localStorage.setItem(CFG.key,JSON.stringify(cart))}catch{}};
+const sums=()=>{let n=0,s=0;for(const k in cart){n+=cart[k];s+=cart[k]*find(k).price}
+ const d=$('way-d').checked,fee=d&&s<CFG.free?CFG.fee:0;return{n,s,d,fee,t:s+fee,low:d&&s<CFG.min}};
+const qty=k=>`<div class="qty"><button type="button" data-k="${k}" data-d="-1" aria-label="Менше">−</button><b>${cart[k]}</b><button type="button" data-k="${k}" data-d="1" aria-label="Більше">+</button></div>`;
+
+const drawMenu=()=>{
+ $('tabs').innerHTML=CATS.map(([i,n])=>`<button data-cat="${i}" aria-pressed="${i===cat}">${n}</button>`).join('');
+ $('grid').innerHTML=MENU.map((m,i)=>{if(cat!=='all'&&m.cat!==cat)return'';const s=size[m.id]||0,k=m.id+':'+s;
+  return `<article class="item"><div class="pic">${art(m,i)}</div><h3>${m.n}${m.tag?`<span class="tag">${m.tag}</span>`:m.veg?'<span class="tag">Без м’яса</span>':''}</h3><p>${m.d}</p>${m.p[1]?`<div class="sizes" role="group" aria-label="Розмір">${SIZE.map((z,j)=>`<button data-size="${m.id}" data-s="${j}" aria-pressed="${j===s}">${z}</button>`).join('')}</div>`:''}<div class="buy${m.p[1]?'':' solo'}"><span class="price">${uah(m.p[s])}</span><span data-slot="${k}"></span></div></article>`}).join('');
+ drawCart()};
+const drawCart=()=>{
+ const o=sums(),empty=!o.n;
+ document.querySelectorAll('[data-slot]').forEach(e=>{const k=e.dataset.slot;e.innerHTML=cart[k]?qty(k):`<button class="add" data-k="${k}" data-d="1" aria-label="Додати: ${find(k).m.n}">Додати</button>`});
+ $('cartsum').textContent=empty?'':' · '+uah(o.s);
+ $('barn').textContent=pl(o.n);$('bars').textContent='Кошик · '+uah(o.s);
+ $('bar').classList.toggle('on',!empty);document.body.classList.toggle('has-cart',!empty);
+ $('lines').innerHTML=empty?'<p class="note">Кошик порожній. Додайте щось із меню.</p>':Object.keys(cart).map(k=>{const f=find(k);return `<div class="row"><div><b>${f.m.n}</b><small>${f.m.p[1]?SIZE[f.s]+' · ':''}${uah(f.price*cart[k])}</small></div>${qty(k)}</div>`}).join('');
+ $('form').hidden=empty;$('addrBox').hidden=!o.d;
+ $('totals').innerHTML=`<div class="sum"><span>Страви</span><span>${uah(o.s)}</span></div>${o.d?`<div class="sum"><span>Доставка</span><span>${o.fee?uah(o.fee):'безкоштовно'}</span></div>`:''}<div class="sum t"><span>Разом</span><span>${uah(o.t)}</span></div>${o.low?`<p class="note">Мінімальна сума для доставки ${uah(CFG.min)}. Додайте ще на ${uah(CFG.min-o.s)} або оберіть самовивіз.</p>`:o.fee?`<p class="note">Ще ${uah(CFG.free-o.s)}, і доставка буде безкоштовною.</p>`:''}`;
+ $('send').disabled=o.low};
+$('terms').innerHTML=[['Вартість доставки',uah(CFG.fee)],['Безкоштовно від',uah(CFG.free)],['Мінімальне замовлення',uah(CFG.min)],['Час доставки','45–60 хв']].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+
+/* ===== Події ===== */
+const view=done=>{$('cartView').hidden=done;$('doneView').hidden=!done;$('dt').textContent=done?'Замовлення оформлено':'Кошик';$('dlg').scrollTop=0};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset;
+ if(x.cat){cat=x.cat;drawMenu();document.querySelector(`[data-cat="${cat}"]`).focus()}
+ else if(x.size){size[x.size]=+x.s;drawMenu();document.querySelector(`[data-size="${x.size}"][data-s="${x.s}"]`).focus()}
+ else if(x.k){const box=b.closest('dialog')?'#lines':'#grid',n=(cart[x.k]||0)+ +x.d;if(n>0)cart[x.k]=Math.min(50,n);else delete cart[x.k];save();drawCart();
+  (document.querySelector(`${box} [data-k="${x.k}"][data-d="${x.d}"]`)||document.querySelector(`${box} [data-k="${x.k}"]`)||$('close')).focus({preventScroll:true})}
+ else if('open' in x){view(false);$('dlg').showModal()}
+ else if(b.id==='close'||b.id==='again')$('dlg').close()});
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+document.querySelectorAll('[name=way]').forEach(r=>r.addEventListener('change',drawCart));
+const bad=(el,t)=>{el.setAttribute('aria-invalid','true');const s=document.createElement('span');s.className='err';s.textContent=t;el.after(s);return el};
+$("form").addEventListener("input",e=>{if(e.target.getAttribute("aria-invalid")){e.target.removeAttribute("aria-invalid");const n=e.target.nextElementSibling;if(n)n.remove()}});
+$('form').addEventListener('submit',e=>{e.preventDefault();
+ document.querySelectorAll('.err').forEach(x=>x.remove());document.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));
+ const o=sums(),v=i=>$(i).value.trim(),errs=[];if(!o.n||o.low)return;
+ if(!v('name'))errs.push(bad($('name'),'Вкажіть ім’я'));
+ if(!/^(38)?0\d{9}$/.test(v('phone').replace(/\D/g,'')))errs.push(bad($('phone'),'Перевірте номер: потрібно 10 цифр, наприклад 0XX XXX XX XX'));
+ if(o.d&&!v('addr'))errs.push(bad($('addr'),'Вкажіть адресу доставки'));
+ if(errs.length)return errs[0].focus();
+ $('msg').textContent=['Нове замовлення','',...Object.keys(cart).map(k=>{const f=find(k);return `${cart[k]} × ${f.m.n}${f.m.p[1]?', '+SIZE[f.s]:''}: ${uah(f.price*cart[k])}`}),'',
+  o.d?`Доставка: ${o.fee?uah(o.fee):'безкоштовно'}`:'Самовивіз',`Разом: ${uah(o.t)}`,`Оплата: ${document.querySelector('[name=pay]:checked').value}`,'',v('name'),v('phone'),...(o.d?[v('addr')]:[]),...(v('note')?['Коментар: '+v('note')]:[])].join('\n');
+ cart={};save();$('form').reset();drawCart();view(true)});
+
+/* ===== Запуск ===== */
+const IDS=['name','phone','addr','note'];
+const start=d=>{let c=d&&d.cart;if(!c)try{c=JSON.parse(localStorage.getItem(CFG.key))}catch{}
+ load(c);if(d&&d.f){IDS.forEach(i=>$(i).value=d.f[i]||'');if(d.p)$('way-p').checked=true;if(d.k)$('pay-k').checked=true}drawMenu()};
+start({});
+}
+</script>
+</body>
+</html>
